@@ -409,7 +409,8 @@ export const ProjiHome: React.FC = () => {
 
       {/* products */}
       <section className="ph-section ph-wrap" id="products">
-        <h2 className="ph-reveal">Шесть продуктов. Одна система.</h2>
+        {/* число в заголовке не пишем: карточек столько, сколько в CORE_SLUGS */}
+        <h2 className="ph-reveal">Продукты Proji. Одна система.</h2>
         <p className="ph-sub ph-reveal">Начните с того, что закрывает вашу главную боль. Остальные продукты есть в полном каталоге.</p>
         <ul className="ph-products">
           {core.map((p, i) => {
