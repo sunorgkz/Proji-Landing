@@ -17,14 +17,14 @@ import './ai.css';
 
 const FONTS_URL =
   'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Ubuntu:wght@700&display=swap';
-export const REGISTER_URL = 'https://proji.org/register';
+export const REGISTER_URL = import.meta.env.VITE_REGISTER_URL || 'https://proji.org/register';
 export const LOGIN_URL = 'https://proji.org/login';
 export const KB_URL = 'https://proji.org/knowledge-base';
 const PRIVACY_LABEL: Record<Lang, string> = { ru: 'Политика конфиденциальности', kk: 'Құпиялылық саясаты', en: 'Privacy policy', ar: 'سياسة الخصوصية' };
 const KB_LABEL: Record<Lang, string> = { ru: 'База знаний', kk: 'Білім базасы', en: 'Knowledge base', ar: 'قاعدة المعرفة' };
 
-export const Cta: React.FC<{ slug: string; place: string; label: string; lang: Lang; variant?: string }> = ({ slug, place, label, lang, variant }) => (
-  <a className="bd-btn" href={REGISTER_URL} data-cta-dest={REGISTER_URL} onClick={() => trackEvent('cta_trial', { landing: slug, place, lang, variant })}>{label}</a>
+export const Cta: React.FC<{ slug: string; place: string; label: string; lang: Lang; variant?: string; href?: string }> = ({ slug, place, label, lang, variant, href = REGISTER_URL }) => (
+  <a className="bd-btn" href={href} data-cta-dest={REGISTER_URL} onClick={() => trackEvent('cta_trial', { landing: slug, place, lang, variant })}>{label}</a>
 );
 
 /* описание страницы и разметка для поиска и ИИ-поисковиков; снимаются при уходе со страницы */

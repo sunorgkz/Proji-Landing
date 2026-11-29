@@ -2,10 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { trackEvent } from '../../analytics';
 import type { Lang } from '../board/copy';
-import { AiShell, Cta } from '../ai/Shell';
+import { AiShell, Cta, REGISTER_URL } from '../ai/Shell';
 import { LeadForm } from '../kit/Kit';
 import { MONEY, NAME } from '../tariffs/TariffsLanding';
-import { QUESTIONS, featuresFor, planFor, segmentFor, summaryFor, type Answers, type Feature, type PlanId } from './questions';
+import { QUESTIONS, featuresFor, onboardingPrefill, planFor, registerUrlWith, rememberPrefill, segmentFor, summaryFor, type Answers, type Feature, type PlanId } from './questions';
 import '../kit/kit.css';
 import './match.css';
 
@@ -43,6 +43,10 @@ const Quiz: React.FC<{ lang: Lang }> = ({ lang }) => {
   const q = QUESTIONS[step];
   const picked = (q && ans[q.id]) || [];
   const features = featuresFor(ans);
+  /* ответы квиза ждут онбординга Proji: там они уже выбраны, человек их проверит */
+  useEffect(() => {
+    if (done) rememberPrefill(onboardingPrefill(ans));
+  }, [done, ans]);
 
   const go = (next: number, a: Answers) => {
     setStep(next);
@@ -74,10 +78,10 @@ const Quiz: React.FC<{ lang: Lang }> = ({ lang }) => {
           </>
         )}
         <div className="ai-actions">
-          <Cta slug={SLUG} place="result" label="Начать бесплатно" lang={lang} variant={from} />
+          <Cta slug={SLUG} place="result" label="Начать бесплатно" lang={lang} variant={from} href={registerUrlWith(REGISTER_URL, onboardingPrefill(ans))} />
           <a className="bd-btn is-glass" href="/tariffs">Сравнить тарифы</a>
         </div>
-        <p className="mq-note">Если оставите контакт, вместе с ним мы получим ваши ответы из этого квиза.</p>
+        <p className="mq-note">После регистрации ваши ответы уже будут выбраны в настройке Proji — их можно поправить. Если оставите контакт, вместе с ним мы получим ваши ответы из этого квиза.</p>
         <LeadForm slug={SLUG} lang="ru" detail={`квиз: ${summaryFor(ans)} | тариф «${NAME[plan]}», сегмент ${segmentFor(ans)}, пришёл: ${from}`} />
         <button type="button" className="mq-back" onClick={() => setStep(0)}><ArrowLeft size={16} aria-hidden /> Пройти заново</button>
       </div>

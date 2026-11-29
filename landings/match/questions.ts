@@ -114,3 +114,65 @@ export const featuresFor = (a: Answers): Feature[] =>
 /** строка для письма: вопрос — ответ */
 export const summaryFor = (a: Answers): string =>
   QUESTIONS.map(q => `${q.q} ${q.options.filter(x => a[q.id]?.includes(x.id)).map(x => x.label).join(', ')}`).join(' | ');
+
+/**
+ * Ответы квиза для онбординга Proji: там они уже будут выбраны, а человек их проверит и поправит.
+ * Подписи — как в онбординге. Ответ, который не ложится однозначно (6–15 человек, «Стройка и производство»),
+ * не переносим: онбординг спросит его заново точнее.
+ */
+export type OnboardingPrefill = Partial<Record<'position' | 'industry' | 'industry_other' | 'team_size' | 'tools_other', string>> &
+  Partial<Record<'areas' | 'area_details' | 'tools', string[]>>;
+
+const PAIN_TO_AREA: Record<string, [string, string[]]> = {
+  lost: ['Задачи и сроки', ['Кто что делает']],
+  blind: ['Задачи и сроки', ['Кто что делает', 'Контроль сроков']],
+  report: ['Задачи и сроки', ['Отчёт руководителю']],
+  late: ['Задачи и сроки', ['Контроль сроков']],
+  docs: ['Документы и регламенты', ['Регламенты и инструкции', 'Быстро находить нужное']],
+  leads: ['Продажи и клиенты', ['Не терять клиентов']],
+};
+
+export const onboardingPrefill = (a: Answers): OnboardingPrefill => {
+  const one = (id: Question['id']) => a[id]?.[0] ?? '';
+  const out: OnboardingPrefill = {};
+  const position = ({ owner: 'Владелец', head: 'Руководитель отдела', staff: 'Менеджер или специалист' } as Record<string, string>)[one('role')];
+  if (position) out.position = position;
+  const size = ({ s5: 'До 5', s70: '11–70', s150: 'Больше 70', s151: 'Больше 70' } as Record<string, string>)[one('size')];
+  if (size) out.team_size = size;
+  const field = ({ service: 'Услуги', sales: 'Торговля', it: 'IT и разработка' } as Record<string, string>)[one('field')];
+  const fieldOwn = ({ agency: 'Маркетинг и агентства', edu: 'Образование' } as Record<string, string>)[one('field')];
+  if (field) out.industry = field;
+  if (fieldOwn) Object.assign(out, { industry: 'Своё', industry_other: fieldOwn });
+  const tool = ({ chat: 'Чаты WhatsApp и Telegram', sheet: 'Excel или Google Таблицы', head: 'Ничем' } as Record<string, string>)[one('now')];
+  if (tool) out.tools = [tool];
+  if (one('now') === 'crm') out.tools_other = 'CRM или таск-трекер';
+  const areas = new Set<string>();
+  const details = new Set<string>();
+  for (const pain of a.pain ?? []) {
+    const hit = PAIN_TO_AREA[pain];
+    if (!hit) continue;
+    areas.add(hit[0]);
+    hit[1].forEach(d => details.add(d));
+  }
+  if (a.link?.includes('msg')) areas.add('Переписка с клиентами');
+  if (areas.size) out.areas = [...areas];
+  if (details.size) out.area_details = [...details];
+  return out;
+};
+
+const toBase64Url = (value: unknown): string =>
+  btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(value)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+
+/** Ссылка регистрации с ответами (?ob=): работает и на другом домене, где кука не видна. */
+export const registerUrlWith = (base: string, prefill: OnboardingPrefill): string => {
+  if (!Object.keys(prefill).length) return base;
+  const url = new URL(base);
+  url.searchParams.set('ob', toBase64Url(prefill));
+  return url.toString();
+};
+
+/** Кука на весь proji.org на 30 дней: онбординг подхватит ответы, даже если человек зарегистрируется позже. */
+export const rememberPrefill = (prefill: OnboardingPrefill): void => {
+  if (!Object.keys(prefill).length || !location.hostname.endsWith('proji.org')) return;
+  document.cookie = `proji_ob=${encodeURIComponent(toBase64Url(prefill))}; domain=.proji.org; path=/; max-age=${30 * 24 * 3600}; SameSite=Lax; Secure`;
+};
