@@ -1,5 +1,8 @@
 /*
- * Тег Google (Google Ads) и конверсия «Клик WhatsApp (лендинг)».
+ * Тег Google (Google Ads) и конверсии лендинга:
+ *  - «Клик WhatsApp (лендинг)» — переход на wa.me / api.whatsapp.com («Получить консультацию» и др.);
+ *  - «Клик: регистрация / вход» — переход на proji.org/register или proji.org/login («Начать бесплатно»);
+ *  - «Заявка: форма на лендинге» — успешная отправка формы (POST /api/demo-request или FormSubmit).
  *
  * Согласие: работает через Google Consent Mode. До выбора в полоске cookie (public/cookie-banner.js)
  * и при «Только необходимые» хранение запрещено — Google не ставит cookie, конверсии учитываются только
@@ -10,7 +13,11 @@
  */
 (function () {
   var TAG_ID = 'GTM-K6W5XDJ6';
-  var SEND_TO = 'AW-18599498266/s4dACOnutcIdEJqk96RF';
+  var SEND_TO = 'AW-18599498266/s4dACOnutcIdEJqk96RF'; /* Клик WhatsApp (лендинг) */
+  var SEND_TO_SIGNUP = 'AW-18599498266/3PrhCNCAusIdEJqk96RF'; /* Клик: регистрация / вход */
+  var SEND_TO_LEAD = 'AW-18599498266/9UJfCKaGv8IdEJqk96RF'; /* Заявка: форма на лендинге */
+  var SIGNUP = /^https?:\/\/(www\.)?proji\.org\/(register|login)\b/i;
+  var LEAD = /(\/api\/demo-request|formsubmit\.co\/ajax\/)/i;
   var CONSENT_KEY = 'proji.cookie-consent';
   var WA = /^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i;
 
@@ -64,10 +71,45 @@
     };
   }
 
+  var lastSignup = 0;
+  function reportSignup(url) {
+    if (!url || !SIGNUP.test(String(url))) return;
+    var now = Date.now();
+    if (now - lastSignup < 1500) return;
+    lastSignup = now;
+    gtag('event', 'conversion', { send_to: SEND_TO_SIGNUP, value: 1.0, currency: 'USD' });
+  }
+
   document.addEventListener('click', function (e) {
     try {
-      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-      if (a) reportWhatsApp(a.href);
+      var t = e.target && e.target.closest ? e.target : null;
+      if (!t) return;
+      var a = t.closest('a[href]');
+      if (a) {
+        reportWhatsApp(a.href);
+        reportSignup(a.href);
+      }
+      /* кнопки без ссылки: адрес назначения записан в data-cta-dest */
+      var b = t.closest('[data-cta-dest]');
+      if (b) reportSignup(b.getAttribute('data-cta-dest'));
     } catch (err) {}
   }, true);
+
+  /* заявки с форм: считаем только успешный ответ сервера */
+  var nativeFetch = window.fetch;
+  if (typeof nativeFetch === 'function') {
+    window.fetch = function (input, init) {
+      var p = nativeFetch.apply(this, arguments);
+      try {
+        var url = typeof input === 'string' ? input : (input && input.url) || '';
+        var method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+        if (method === 'POST' && LEAD.test(url)) {
+          p.then(function (res) {
+            if (res && res.ok) gtag('event', 'conversion', { send_to: SEND_TO_LEAD, value: 1.0, currency: 'USD' });
+          }, function () {});
+        }
+      } catch (err) {}
+      return p;
+    };
+  }
 })();
