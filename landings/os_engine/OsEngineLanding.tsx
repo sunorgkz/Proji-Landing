@@ -539,7 +539,7 @@ export default function OsEngineLanding() {
               </p>
               <div className="oe-final-actions">
                 <a
-                  href="https://wa.me/77064172408?text=Hi!%20I%20want%20early%20access%20to%20PROJI%20OS."
+                  href="https://wa.me/77766006636?text=Hi!%20I%20want%20early%20access%20to%20PROJI%20OS."
                   target="_blank"
                   rel="noreferrer"
                   className="oe-btn oe-btn--brand"
@@ -547,7 +547,7 @@ export default function OsEngineLanding() {
                   Получить доступ <ArrowRight size={16} />
                 </a>
                 <a
-                  href="https://wa.me/77064172408?text=Hi!%20I%20want%20a%20PROJI%20OS%20demo."
+                  href="https://wa.me/77766006636?text=Hi!%20I%20want%20a%20PROJI%20OS%20demo."
                   target="_blank"
                   rel="noreferrer"
                   className="oe-btn oe-btn--ghost"

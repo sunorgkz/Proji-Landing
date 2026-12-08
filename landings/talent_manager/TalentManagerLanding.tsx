@@ -482,7 +482,7 @@ export default function TalentManagerLanding() {
               </p>
               <div className="tm-final-actions">
                 <a
-                  href="https://wa.me/77064172408?text=Hi!%20I%20want%20to%20join%2010x%20Talent."
+                  href="https://wa.me/77766006636?text=Hi!%20I%20want%20to%20join%2010x%20Talent."
                   target="_blank"
                   rel="noreferrer"
                   className="tm-btn tm-btn--gold"
@@ -490,7 +490,7 @@ export default function TalentManagerLanding() {
                   Create your profile <ArrowRight size={15} />
                 </a>
                 <a
-                  href="https://wa.me/77064172408?text=Hi!%20I%20already%20have%20a%2010x%20Talent%20account."
+                  href="https://wa.me/77766006636?text=Hi!%20I%20already%20have%20a%2010x%20Talent%20account."
                   target="_blank"
                   rel="noreferrer"
                   className="tm-btn tm-btn--ghost"
