@@ -14,7 +14,7 @@ export const pageUrl = (slug: string, lang: Lang, site = SITE) => `${site}/${slu
 
 export const GROUPS = [
   { id: 'who', items: AUDIENCE },
-  { id: 'work', items: ['phrase', 'projects', 'board', 'forecast', 'morning'] },
+  { id: 'work', items: ['phrase', 'priority', 'projects', 'board', 'forecast', 'morning'] },
   { id: 'ai', items: ['ask', 'chrome-extension', 'secondbrain'] },
   { id: 'clients', items: ['crm', 'client-bots', 'context-flow'] },
   { id: 'docs', items: ['documents', 'knowledge', 'knowledge-vault', 'knowledge-twin'] },

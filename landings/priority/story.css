@@ -1,0 +1,71 @@
+/* История при прокрутке. --u — 1/100 меньшей стороны сцены, как vmin в ролике; окна proji светлые, фон всегда тёмный. */
+.ps { --u: min(max(calc((100svh - 100px) / 100), 3.8px), calc(100vw / 178)); position: relative; margin-top: 24px; color: var(--ink); }
+.ps-stage { position: relative; overflow: hidden; padding: 60px var(--m); display: grid; gap: 90px; }
+/* фон истории тёмный и в светлой теме, поэтому цвета здесь всегда тёмной темы */
+.bd-root[data-theme] .ps { --ink: #f2f7ff; --mint: #5eecc4; --glass-line: rgb(255 255 255 / .16); --glass-bg: linear-gradient(140deg, rgb(255 255 255 / .13), rgb(255 255 255 / .04) 55%, rgb(94 236 196 / .06)); }
+.bd-root[data-theme='light'] .ps { background: linear-gradient(180deg, var(--navy-900), var(--navy-950)); }
+.ps-scene { display: flex; align-items: center; justify-content: center; gap: calc(8 * var(--u)); }
+.ps h3 { width: calc(68 * var(--u)); flex: none; font-size: calc(9.4 * var(--u)); font-weight: 700; line-height: 1.12; letter-spacing: -0.03em; }
+.ps h3.is-long { font-size: calc(7.8 * var(--u)); }
+.ai-root[lang='ar'] .ps h3 { letter-spacing: 0; line-height: 1.3; }
+.ps-line { display: block; text-wrap: balance; } .ps-word { display: inline-block; white-space: nowrap; }
+.ps .is-hot { color: var(--mint); } .ps .is-yellow .is-hot { color: var(--yellow); }
+
+.ps-pile { width: calc(78 * var(--u)); flex: none; font-size: calc(4 * var(--u)); font-weight: 700; } .ps-pile ul { margin-block: calc(2 * var(--u)); display: grid; gap: .5em; }
+.ps-pile strong { font-size: 1.2em; } .ps-pile em { display: block; font-style: normal; font-weight: 500; opacity: .7; }
+.ps-pile li > span { display: flex; align-items: center; justify-content: space-between; } .ps-pile li { padding: calc(1.9 * var(--u)) calc(3.2 * var(--u)); border-radius: calc(3.4 * var(--u)); background: var(--glass-bg); border: 1px solid var(--glass-line); }
+.ps-pile i { padding: .2em .8em; border-radius: 999px; background: var(--yellow); color: var(--on-yellow); font-style: normal; font-size: .8em; }
+.ps-art { width: calc(78 * var(--u)); flex: none; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.ps-art circle[fill], .ps-fill { stroke: none; } .ps-fill { fill: var(--blue); } .ps-art .is-act { stroke: var(--mint); stroke-width: 5.5; }
+
+.ps-ui { width: calc(84 * var(--u)); flex: none; display: grid; gap: .9em; font-size: calc(3.35 * var(--u)); line-height: 1.3; color: #1e293b; position: relative; z-index: 1; }
+.ps-say { justify-self: end; max-width: 92%; padding: .7em 1em !important; border-radius: 1.1em 1.1em .25em 1.1em; background: #1d4ed8; color: #fff; font-size: 1.08em; font-weight: 500; text-wrap: balance; }
+.ps-card { padding: 1.05em 1.1em 1.15em; display: grid; gap: .8em; border-radius: 1em; background: #fff; box-shadow: 0 1.2em 3em -1em rgb(2 6 23 / .8); }
+.ps-card strong { font-size: 1.15em; font-weight: 700; color: #0b1f45; }
+.ps-card ul { display: grid; gap: .5em; }
+.ps-card li { min-height: 3.9em; padding: .3em 1em; display: flex; align-items: center; justify-content: space-between; gap: .8em; border-radius: .8em; background: #f3f7fe; font-weight: 700; color: #0b1f45; }
+.ps-card li.is-ours { position: relative; z-index: 1; background: #fff; box-shadow: 0 0 0 .14em var(--blue), 0 .8em 1.6em -.8em rgb(11 31 69 / .5); }
+.ps-card small { display: block; font-size: .84em; font-weight: 500; color: #52637f; }
+.ps-chips { flex: none; display: flex; gap: .4em; }
+.ps-chip { display: inline-flex; align-items: center; justify-self: end; gap: .35em; padding: .32em .9em; border-radius: 999px; font-size: .96em; font-weight: 700; white-space: nowrap; background: #dce6f7; color: #274070; }
+.ps-chip svg { width: 1.1em; height: 1.1em; stroke-width: 2.6; }
+.ps-chip.is-high { background: var(--yellow); color: var(--on-yellow); } .ps-chip.is-low { background: #e8edf5; color: #52637f; } .ps-chip:is(.is-own, .is-done) { background: var(--mint); color: var(--on-mint); }
+.is-kinds li { min-height: 0; padding-block: .72em; }
+.is-pick { font-size: 1.1em; } .is-pick p { display: flex; align-items: center; justify-content: space-between; gap: 1em; }
+.is-pick li { position: relative; isolation: isolate; min-height: 0; padding-block: .72em; } .is-pick li > i { position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: #cfe0ff; } .is-pick li > i.is-high { background: #ffe9a6; } .is-pick .ps-cursor { inset-inline-end: 38%; } .is-pick li:has(.ps-cursor) { z-index: 1; }
+.ps-btn { position: relative; padding: .45em 1.3em; border-radius: 999px; background: #1d4ed8; color: #fff; font-weight: 700; }
+.ps-cursor { position: absolute; inset-inline-end: -.9em; bottom: -1.1em; width: 1.9em; height: 1.9em; } .ps-cursor svg { width: 100%; height: 100%; overflow: visible; fill: #fff; stroke: #071530; stroke-width: 6; stroke-linejoin: round; }
+.ps-cursor em { position: absolute; inset-inline-end: 1.6em; top: 1.3em; padding: .1em .7em; border-radius: 999px; background: var(--mint); color: var(--on-mint); font-style: normal; font-size: .95em; }
+.ps-hero { display: none; } .ps-cold, .ps-warm { display: none; }
+/* без движения виден итог сцены */
+.ps:not(.is-live) [data-off] { display: none; } .ps:not(.is-live) [data-mv$=',-2'] { order: -1; } .ps:not(.is-live) [data-mv$=',3'] { order: 1; }
+
+/* живой режим: экран стоит, сцены сменяют друг друга */
+.ps.is-live { height: calc(100svh * (var(--screens) + 1)); }
+.is-live .ps-stage { position: sticky; top: 0; height: 100svh; padding: 0; display: block; }
+.is-live .ps-scene { position: absolute; inset: 84px 0 16px; opacity: 0; transform: translateY(24px); visibility: hidden; transition: opacity 130ms ease, transform 450ms var(--ease-out), visibility 0s 130ms; }
+.is-live .ps-scene.is-past { transform: translateY(-24px); }
+/* сцена видна сразу, выходят только её части: пропущенные кадры не оставят экран пустым */
+.is-live .ps-scene.is-on { opacity: 1; transform: none; visibility: visible; transition: transform 450ms var(--ease-out); }
+.is-live :is(.ps-pop, .ps-word, [data-mv]) { will-change: transform, opacity; }
+.is-live .ps-chips:has([data-on]) { display: grid; } .is-live .ps-chips:has([data-on]) > * { grid-area: 1 / 1; }
+/* дуга ролика: холодно, пока всё срочное, тепло к команде */
+.is-live :is(.ps-cold, .ps-warm) { display: block; position: absolute; inset: 0; opacity: 0; transition: opacity 1200ms ease; mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+.ps-cold { background: radial-gradient(90% 80% at 50% 45%, rgb(2 6 20 / .35), rgb(2 6 20 / .85)); } .ps-warm { background: radial-gradient(55% 60% at 74% 50%, rgb(255 212 94 / .26), transparent 72%); }
+[dir='rtl'] .ps-warm { transform: scaleX(-1); }
+.ps[data-scene='0'] .ps-cold, .ps[data-scene='6'] .ps-warm { opacity: 1; }
+
+/* команда: герой справа, слева список и слова */
+.is-live .is-hero { flex-direction: column; justify-content: center; align-items: flex-start; gap: calc(4 * var(--u)); padding-inline: max(calc((100vw - 170 * var(--u)) / 2), 24px); }
+.is-live .is-hero .ps-ui { width: calc(80 * var(--u)); } .is-live .is-hero h3 { width: calc(82 * var(--u)); font-size: calc(7.2 * var(--u)); position: relative; z-index: 1; }
+.is-live .ps-hero { display: block; position: absolute; inset-inline-end: max(calc((100vw - 178 * var(--u)) / 2), 0px); top: 50%; margin-top: calc(-50 * var(--u)); width: calc(100 * var(--u)); height: calc(100 * var(--u)); }
+.ps-hero img { mask-image: radial-gradient(50% 56% at 50% 46%, #000 58%, transparent 100%); }
+
+@media (max-aspect-ratio: 1 / 1) {
+  .ps { --u: min(calc(100vw / 100), calc((100svh - 100px) / 158)); }
+  .is-live .ps-scene { inset-block-end: 46px; } .ps-scene { flex-direction: column; gap: calc(7 * var(--u)); } .ps h3 { width: calc(92 * var(--u)); font-size: calc(10.8 * var(--u)); text-align: center; } .ps h3.is-long { font-size: calc(10 * var(--u)); }
+  .ps-pile { width: calc(90 * var(--u)); font-size: calc(4.9 * var(--u)); } .ps-ui { width: calc(92 * var(--u)); font-size: calc(4.5 * var(--u)); }
+  .ps-card { padding-inline: .8em; } .ps-card li { padding-inline: .7em; gap: .6em; } .ps-chip { font-size: .86em; padding-inline: .7em; } .is-kinds .ps-chip { font-size: .8em; padding-inline: .65em; } .is-pick { font-size: 1em; }
+  .is-live .is-hero { align-items: center; justify-content: flex-end; padding: 0 0 calc(4 * var(--u)); } .is-live .is-hero .ps-ui { width: calc(88 * var(--u)); } .is-live .is-hero h3 { width: calc(92 * var(--u)); font-size: calc(9.2 * var(--u)); } .is-hero li { min-height: 3.2em; }
+  .is-live .ps-hero { inset-inline: 0; margin: auto; top: calc(-6 * var(--u)); height: calc(86 * var(--u)); width: calc(86 * var(--u)); }
+}

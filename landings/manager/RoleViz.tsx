@@ -14,7 +14,7 @@ export const circ = (cx: number, cy: number, r: number) => `M${cx - r} ${cy}a${r
 export const box = (x: number, y: number, w: number, h: number) => `M${x} ${y + 2}C${x + w * 0.3} ${y} ${x + w * 0.7} ${y} ${x + w} ${y + 2}C${x + w + 2} ${y + h * 0.4} ${x + w + 2} ${y + h * 0.7} ${x + w} ${y + h}C${x + w * 0.7} ${y + h + 2} ${x + w * 0.3} ${y + h + 2} ${x} ${y + h}C${x - 2} ${y + h * 0.7} ${x - 2} ${y + h * 0.4} ${x} ${y + 2}Z`;
 
 /* человечек: голова, плечи, глаза, улыбка; по желанию галстук или каска */
-export const Person: React.FC<{ x: number; by: number; s?: number; o: number; tie?: boolean; helmet?: boolean }> = ({ x, by, s = 1, o, tie, helmet }) => {
+export const Person: React.FC<{ x: number; by: number; s?: number; o: number; tie?: boolean; helmet?: boolean; worried?: boolean }> = ({ x, by, s = 1, o, tie, helmet, worried }) => {
   const top = by - 36 * s;
   const hy = top - 18 * s;
   const body = `M${x - 30 * s} ${by}C${x - 29 * s} ${by - 24 * s} ${x - 16 * s} ${top} ${x} ${top}C${x + 16 * s} ${top} ${x + 29 * s} ${by - 24 * s} ${x + 30 * s} ${by}Z`;
@@ -24,7 +24,7 @@ export const Person: React.FC<{ x: number; by: number; s?: number; o: number; ti
       <Line d={circ(x, hy, 16 * s)} o={o} />
       <Line d={body} o={o + 0.6} />
       <Line d={`M${x - 6 * s} ${hy - 2}L${x - 6 * s} ${hy + 1}M${x + 6 * s} ${hy - 2}L${x + 6 * s} ${hy + 1}`} o={o + 1} />
-      <Line d={`M${x - 6 * s} ${hy + 7 * s}C${x - 2 * s} ${hy + 11 * s} ${x + 2 * s} ${hy + 11 * s} ${x + 6 * s} ${hy + 7 * s}`} o={o + 1.2} />
+      <Line d={worried ? `M${x - 6 * s} ${hy + 11 * s}C${x - 2 * s} ${hy + 7 * s} ${x + 2 * s} ${hy + 7 * s} ${x + 6 * s} ${hy + 11 * s}M${x - 10 * s} ${hy - 5.5 * s}L${x - 4.5 * s} ${hy - 8 * s}M${x + 10 * s} ${hy - 5.5 * s}L${x + 4.5 * s} ${hy - 8 * s}` : `M${x - 6 * s} ${hy + 7 * s}C${x - 2 * s} ${hy + 11 * s} ${x + 2 * s} ${hy + 11 * s} ${x + 6 * s} ${hy + 7 * s}`} o={o + 1.2} />
       {tie && <Act d={`M${x} ${top + 2}C${x - 4 * s} ${top + 10 * s} ${x - 4 * s} ${top + 18 * s} ${x} ${top + 30 * s}C${x + 4 * s} ${top + 18 * s} ${x + 4 * s} ${top + 10 * s} ${x} ${top + 2}Z`} o={o + 2} yellow />}
       {helmet && <Fill d={`M${x - 19 * s} ${hy - 3}C${x - 19 * s} ${hy - 24 * s} ${x + 19 * s} ${hy - 24 * s} ${x + 19 * s} ${hy - 3}Z`} o={o + 1.8} color={YELLOW} dx={0} dy={0} />}
     </g>

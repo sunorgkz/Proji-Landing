@@ -228,6 +228,11 @@ export const landings: LandingEntry[] = [
     component: lazy(() => import('./match/MatchLanding')),
   },
   {
+    slug: 'priority',
+    title: 'proji — скажите, что важно, и приоритет встанет сам',
+    component: lazy(() => import('./priority/PriorityLanding')),
+  },
+  {
     slug: 'tariffs',
     title: 'Тарифы Proji — цены и сравнение',
     component: lazy(() => import('./tariffs/TariffsLanding')),

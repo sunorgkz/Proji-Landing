@@ -1,0 +1,74 @@
+/* /priority: пример «сказали — запись встала на место», способы. Токены и кнопки — из board.css и ai.css. */
+.pr-hero { margin: 0; } .pr-pain { color: var(--yellow); } .bd-root[data-theme='light'] .pr-pain { color: #b8730c; }
+.ai-hero.is-split:has(.pr-hero) { grid-template-columns: 1.2fr 1fr; } .ai-hero.is-split:has(.pr-hero) h1 { font-size: clamp(2.5rem, 1.2rem + 3.2vw, 4rem); }
+[dir='rtl'] .pr-hero { transform: scaleX(-1); }
+.pr-demo { margin-top: 32px; display: grid; grid-template-columns: 1fr 1.05fr; gap: var(--gap); text-align: start; }
+.pr-col, .pr-talk { border-radius: var(--r-xl); padding: 24px; }
+.pr-col h2 { font-size: var(--step-body); font-weight: 600; color: var(--muted); }
+.pr-col ul { --row: 88px; position: relative; list-style: none; margin-top: 14px; height: calc(var(--row) * 4 + 28px); }
+.pr-col li { position: absolute; inset-inline: 0; top: 0; height: calc(var(--row) - 10px); padding: 14px 16px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; border-radius: var(--r-md); background: rgb(4 12 31 / 0.5); border: 1px solid var(--glass-line); transform: translateY(calc(var(--at) * var(--row))); }
+.pr-col li.is-ours { height: calc(var(--row) + 18px); background: var(--grad-blue); border-color: var(--mint); z-index: 1; color: #fff; }
+/* место под высокую запись: все, кто ниже неё, сдвинуты на 28px */
+.pr-col li.is-low-shift { margin-top: 28px; }
+.pr-col li span { font-weight: 600; line-height: 1.25; }
+.pr-col li b { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.pr-col li small { grid-column: 1 / -1; font-size: 14px; line-height: 1.3; color: #d5def0; }
+.pr-col .is-high { background: var(--grad-yellow); color: var(--on-yellow); }
+.pr-col .is-mid { background: #dbe6ff; color: #12306a; }
+.pr-col .is-low { background: rgb(255 255 255 / 0.14); color: var(--ink); }
+.pr-col .is-own { background: var(--grad-mint); color: var(--on-mint); }
+.pr-talk { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+.pr-chat { display: flex; flex-direction: column; gap: 12px; min-height: 290px; line-height: 1.4; }
+.pr-ai { align-self: flex-start; max-width: 92%; padding: 12px 16px !important; border-radius: 6px 20px 20px 20px; background: rgb(255 255 255 / 0.1); }
+.pr-ai > svg { display: inline; vertical-align: -2px; margin-inline-end: 8px; color: var(--mint); }
+.pr-ai.is-answer { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.pr-ai strong { font-size: 1.125em; }
+.pr-ai i { display: inline-block; font-style: normal; }
+[dir='rtl'] .pr-ai i { transform: scaleX(-1); }
+.pr-ai .ai-chip { margin-top: 6px; }
+.pr-me { align-self: flex-end; max-width: 88%; padding: 12px 16px !important; border-radius: 20px 20px 6px 20px; background: var(--blue); color: #fff; font-weight: 500; }
+.pr-tags { display: flex; flex-wrap: wrap; gap: 6px; font-size: 14px; }
+.pr-tags span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: rgb(255 255 255 / 0.1); }
+.pr-tags .is-on { background: rgb(94 236 196 / 0.18); color: var(--mint-soft); }
+.pr-say .ai-note { margin: 14px 0 8px; }
+.pr-say .ai-chip { text-align: start; }
+.pr-demo + .ai-note { margin-top: 16px; }
+.pr-kinds { margin-top: 32px; padding: 28px; border-radius: var(--r-xl); }
+.pr-kind { margin-top: 26px; min-height: 236px; }
+.pr-kind p { font-size: var(--step-lead); font-weight: 600; line-height: 1.3; }
+.pr-kind ul { list-style: none; margin-top: 20px; display: grid; gap: 14px; }
+.pr-kind li { display: grid; grid-template-columns: minmax(0, 20em) 1fr 2.4em; align-items: center; gap: 18px; }
+.pr-kind i { height: 12px; border-radius: 999px; background: linear-gradient(90deg, var(--mint) var(--w), rgb(255 255 255 / 0.12) var(--w)); transform-origin: 0 50%; }
+[dir='rtl'] .pr-kind i { background: linear-gradient(-90deg, var(--mint) var(--w), rgb(255 255 255 / 0.12) var(--w)); transform-origin: 100% 50%; }
+.pr-kind b { text-align: end; font-variant-numeric: tabular-nums; }
+.pr-formula { display: block; margin-top: 26px; font-size: clamp(1.375rem, 1rem + 1.8vw, 2.25rem); line-height: 1.2; letter-spacing: -0.02em; color: var(--mint); }
+.ai-root[lang='ar'] .pr-formula { letter-spacing: 0; }
+.pr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.bd-root[data-theme='light'] .pr-col li:not(.is-ours) { background: rgb(255 255 255 / 0.8); border-color: rgb(11 31 69 / 0.12); }
+.bd-root[data-theme='light'] .pr-col .is-low { background: rgb(11 31 69 / 0.08); }
+.bd-root[data-theme='light'] .is-ours .is-low { color: #fff; background: rgb(255 255 255 / 0.2); }
+.bd-root[data-theme='light'] .pr-ai, .bd-root[data-theme='light'] .pr-tags span { background: rgb(11 31 69 / 0.06); }
+.bd-root[data-theme='light'] .pr-tags .is-on { background: rgb(25 185 140 / 0.16); color: #0b5c48; }
+.bd-root[data-theme='light'] .pr-kind i { background: linear-gradient(90deg, #19b98c var(--w), rgb(11 31 69 / 0.1) var(--w)); }
+.bd-root[data-theme='light'][dir='rtl'] .pr-kind i { background: linear-gradient(-90deg, #19b98c var(--w), rgb(11 31 69 / 0.1) var(--w)); }
+.bd-root[data-theme='light'] .pr-formula { color: #0f7a5c; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pr-col li { transition: transform 700ms var(--ease-out), margin 700ms var(--ease-out); }
+  .pr-col li b, .pr-me, .pr-ai.is-answer, .pr-kind { animation: ai-pop 380ms var(--ease-out) both; }
+  .pr-kind i { animation: pr-grow 900ms var(--ease-out) calc(var(--i) * 70ms) both; }
+  .bd-sk.is-live .sk-jolt.is-late { animation-delay: -1.7s; }
+}
+@keyframes pr-grow { from { transform: scaleX(0); } }
+
+@media (max-width: 860px) { .ai-hero.is-split:has(.pr-hero) { grid-template-columns: 1fr; } }
+@media (max-width: 820px) {
+  .pr-demo { grid-template-columns: 1fr; }
+  /* сначала разговор: список, в котором запись поднимается, виден сразу под фразами */
+  .pr-talk { order: -1; }
+  .pr-chat { min-height: 0; }
+  .pr-col, .pr-talk, .pr-kinds { padding: 18px; border-radius: var(--r-lg); }
+  .pr-kind li { grid-template-columns: 1fr 2.4em; gap: 6px 12px; }
+  .pr-kind i { grid-row: 2; grid-column: 1 / -1; }
+}

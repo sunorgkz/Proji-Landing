@@ -45,7 +45,7 @@ const rootHtml = page => {
   const end = dom.lastIndexOf('</div>', dom.indexOf('</body>'));
   if (open < 0 || end < 0) return '';
   const inner = dom.slice(dom.indexOf('>', open) + 1, end);
-  return inner.replace(/class="([^"]*)"/g, (_, c) => `class="${c.split(/\s+/).filter(x => x !== 'js' && x !== 'is-ready').join(' ')}"`);
+  return inner.replace(/class="([^"]*)"/g, (_, c) => `class="${c.split(/\s+/).filter(x => x !== 'js' && x !== 'is-ready' && x !== 'is-live').join(' ')}"`);
 };
 
 /* JSON-LD страницы: без него вопросы, списки и хлебные крошки видят только поисковики с JS */

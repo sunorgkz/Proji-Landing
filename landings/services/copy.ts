@@ -45,6 +45,7 @@ export const COPY: L4<ServicesCopy> = {
     },
     cards: {
       phrase: ['Задача одной фразой', 'Напишите, кто, что и когда. Proji AI подготовит задачу, вы подтвердите.'],
+      priority: ['Умная приоритизация', 'Задач много, и все срочные? Скажите, что важно, и Proji поднимет эту задачу выше.'],
       board: ['Доска руководителя', 'Видно всю работу команды: что идёт, что стоит и у кого.'],
       morning: ['Утренняя сводка', 'Откройте утром и увидите, что горит и успеваете ли вы.'],
       ask: ['Спросить Proji AI', 'Задайте вопрос о компании и получите ответ по задачам и документам.'],
@@ -117,6 +118,7 @@ export const COPY: L4<ServicesCopy> = {
     },
     cards: {
       phrase: ['Бір сөйлеммен тапсырма', 'Кім, не, қашан екенін жазыңыз. Proji AI тапсырманы дайындайды, сіз растайсыз.'],
+      priority: ['Ақылды басымдық', 'Тапсырма көп, бәрі шұғыл ма? Не маңызды екенін айтыңыз, Proji сол тапсырманы жоғары қояды.'],
       board: ['Басшы тақтасы', 'Команданың бүкіл жұмысы көрінеді: не жүріп жатыр, не тұр және кімде.'],
       morning: ['Таңғы шолу', 'Таңертең ашып, не шұғыл екенін және үлгеретініңізді көресіз.'],
       ask: ['Proji AI-дан сұрау', 'Компания туралы сұрап, тапсырмалар мен құжаттар бойынша жауап алыңыз.'],
@@ -189,6 +191,7 @@ export const COPY: L4<ServicesCopy> = {
     },
     cards: {
       phrase: ['A task in one sentence', 'Write who, what and when. Proji AI drafts the task, you confirm it.'],
+      priority: ['Smart prioritization', 'Too many tasks, all urgent? Say what matters, and Proji moves that task up.'],
       board: ['Manager’s board', 'See all the team’s work: what moves, what is stuck and with whom.'],
       morning: ['Morning summary', 'Open it in the morning to see what is urgent and whether you are on time.'],
       ask: ['Ask Proji AI', 'Ask about your company and get an answer from tasks and documents.'],
@@ -261,6 +264,7 @@ export const COPY: L4<ServicesCopy> = {
     },
     cards: {
       phrase: ['مهمة بجملة واحدة', 'اكتب من وماذا ومتى. يجهّز Proji AI المهمة وأنت تؤكد.'],
+      priority: ['ترتيب الأولويات الذكي', 'مهام كثيرة وكلها عاجلة؟ قل ما المهم، ويرفع Proji تلك المهمة إلى الأعلى.'],
       board: ['لوحة المدير', 'ترى كل عمل الفريق: ما يتحرك وما توقف ولدى من.'],
       morning: ['ملخص الصباح', 'افتحه صباحًا لترى ما هو عاجل وهل ستلحق.'],
       ask: ['اسأل Proji AI', 'اسأل عن شركتك واحصل على جواب من المهام والمستندات.'],
