@@ -3,7 +3,12 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
+import { ROLES_RU } from './landings/manager/copy.ru';
 import { ROLE_IDS, ROLE_TITLES } from './landings/manager/roles';
+import { COPY as SERVICES } from './landings/services/copy';
+import { SITES } from './landings/services/data';
+import { USE_SLUGS } from './landings/use/list';
+import { RU as USE_RU } from './landings/use/ru';
 
 const STATIC_LANDING_SLUGS = [
   'sunnet',
@@ -51,8 +56,9 @@ function readPages() {
     return existsSync(f) ? readFileSync(f, 'utf-8').match(/desc: '([^']*)'/)?.[1] : undefined;
   };
   return [...registry.matchAll(/slug: '([^']*)',\s*title: '([^']*)',\s*component: lazy\(\(\) => import\('\.\/([^']+)'\)\)/g)]
-    .map(([, slug, title, file]) => ({ slug, title, desc: descOf(file) }))
-    .concat(ROLE_IDS.map(r => ({ slug: `manager-${r}`, title: `proji — ${ROLE_TITLES[r]}`, desc: undefined })))
+    .map(([, slug, title, file]) => ({ slug, title, desc: slug === 'services' ? SERVICES.ru.desc : descOf(file) ?? SERVICES.ru.cards[slug]?.[1] }))
+    .concat(USE_SLUGS.map(slug => ({ slug, title: USE_RU[slug].title, desc: USE_RU[slug].desc })))
+    .concat(ROLE_IDS.map(r => ({ slug: `manager-${r}`, title: `proji — ${ROLE_TITLES[r]}`, desc: ROLES_RU[r].sub })))
     .filter(p => !HIDDEN_SLUGS.includes(p.slug));
 }
 
@@ -66,7 +72,8 @@ function readPages() {
  */
 function seoFilesPlugin(): Plugin {
   const site = (process.env.SITE_URL ?? 'https://landing.proji.org').replace(/\/+$/, '');
-  const url = (slug: string) => `${site}/${slug}`;
+  /* со слэшем в конце: так адрес открывается на сервере без перенаправления */
+  const url = (slug: string) => `${site}/${slug && `${slug}/`}`;
   const NL = '\n';
   return {
     name: 'seo-files',
@@ -92,6 +99,10 @@ function seoFilesPlugin(): Plugin {
         '## Страницы',
         '',
         ...pages.map(p => `- [${p.title}](${url(p.slug)})${p.desc ? `: ${p.desc}` : ''}`),
+        '',
+        '## Наши сайты по темам',
+        '',
+        ...SITES.map(s => `- [${SERVICES.ru.sites[s][0]}](https://${s}/): ${SERVICES.ru.sites[s][1]}`),
       ];
       this.emitFile({ type: 'asset', fileName: 'llms.txt', source: llms.join(NL) + NL });
     },
@@ -102,7 +113,15 @@ function seoFilesPlugin(): Plugin {
       const setMeta = (out: string, attr: string, value: string) =>
         out.replace(new RegExp(`(<meta ${attr} content=")[^"]*`), `$1${esc(value)}`);
       for (const p of readPages()) {
-        if (!p.slug || STATIC_LANDING_SLUGS.includes(p.slug)) continue;
+        if (STATIC_LANDING_SLUGS.includes(p.slug)) {
+          const file = path.join(opts.dir, p.slug, 'index.html');
+          if (site && existsSync(file)) {
+            const own = readFileSync(file, 'utf-8').replace(/<link rel="canonical"[^>]*>/g, '');
+            writeFileSync(file, own.replace('</head>', `<link rel="canonical" href="${url(p.slug)}" /></head>`));
+          }
+          continue;
+        }
+        if (!p.slug) continue;
         let out = base.replace(/<title>[^<]*<\/title>/, `<title>${esc(p.title)}</title>`);
         out = setMeta(out, 'property="og:title"', p.title);
         if (p.desc) {

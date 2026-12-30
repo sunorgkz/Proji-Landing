@@ -1,5 +1,6 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
 import { ROLE_IDS, ROLE_TITLES } from './manager/roles';
+import { USE_SLUGS } from './use/list';
 
 export interface LandingEntry {
   /** URL path segment, e.g. "primer" → /primer */
@@ -28,7 +29,7 @@ export const landings: LandingEntry[] = [
   },
   {
     slug: 'services',
-    title: 'Proji — Сервисы и продукты',
+    title: 'Все услуги и функции Proji: задачи, документы, клиенты, AI-агенты',
     component: lazy(() => import('./services/ServicesLanding')),
   },
   {
@@ -241,6 +242,11 @@ export const landings: LandingEntry[] = [
     title: 'proji — руководитель видит всё, команда знает, что делать',
     component: lazy(() => import('./home/HomeLanding')),
   },
+  ...USE_SLUGS.map(slug => ({
+    slug,
+    title: 'proji',
+    component: lazy(() => import('./use/UsePage').then(m => ({ default: m.featureLanding(slug) }))),
+  })),
   ...ROLE_IDS.map(role => ({
     slug: `manager-${role}`,
     title: `proji — ${ROLE_TITLES[role]}`,

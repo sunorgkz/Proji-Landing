@@ -44,11 +44,11 @@ export const Sec: React.FC<{ id?: string; h: string; lead?: string; children: Re
 );
 
 /** список «рисунок + заголовок + пояснение» */
-export const PicList: React.FC<{ items: [string, string][]; pics: React.FC[] }> = ({ items, pics }) => (
+export const PicList: React.FC<{ items: [string, string][]; pics: React.FC[]; more?: (i: number) => React.ReactNode }> = ({ items, pics, more }) => (
   <ul className="kt-list">
     {items.map(([t, x], i) => {
       const Pic = pics[i % pics.length];
-      return <li key={t}><Pic /><div><h3>{t}</h3><p>{x}</p></div></li>;
+      return <li key={t}><Pic /><div><h3>{t}</h3><p>{x}</p>{more?.(i)}</div></li>;
     })}
   </ul>
 );

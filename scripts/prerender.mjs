@@ -48,6 +48,10 @@ const rootHtml = page => {
   return inner.replace(/class="([^"]*)"/g, (_, c) => `class="${c.split(/\s+/).filter(x => x !== 'js' && x !== 'is-ready').join(' ')}"`);
 };
 
+/* JSON-LD страницы: без него вопросы, списки и хлебные крошки видят только поисковики с JS */
+const jsonLd = page =>
+  [...page.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m => `<script type="application/ld+json" data-prerendered>${m[1]}</script>`).join('');
+
 const chrome = findChrome();
 if (!chrome) {
   console.warn('[prerender] Chrome не найден, пропускаю (задайте CHROME_PATH)');
@@ -75,9 +79,9 @@ try {
     await new Promise(r => setTimeout(r, 500));
   }
   let done = 0;
-  const save = (slug, html) => {
+  const save = (slug, html, page) => {
     const file = path.join(DIST, slug, 'index.html');
-    writeFileSync(file, readFileSync(file, 'utf-8').replace(STUB, () => `<div id="root">${html}</div>`));
+    writeFileSync(file, readFileSync(file, 'utf-8').replace(STUB, () => `<div id="root">${html}</div>`).replace('</head>', () => `${jsonLd(page)}</head>`));
     done++;
   };
   const url = slug => `http://localhost:${PORT}/${slug}?lang=ru`;
@@ -85,17 +89,19 @@ try {
   for (let i = 0; i < slugs.length; i += 3) {
     await Promise.all(
       slugs.slice(i, i + 3).map(async slug => {
-        const html = rootHtml(await dump(chrome, url(slug)));
+        const page = await dump(chrome, url(slug));
+        const html = rootHtml(page);
         if (html.length < 500) failed.push(slug);
-        else save(slug, html);
+        else save(slug, html, page);
       }),
     );
   }
   /* тяжёлые страницы не успевают при параллельной загрузке: по одной и с большим запасом времени */
   for (const slug of failed) {
-    const html = rootHtml(await dump(chrome, url(slug), 20000));
+    const page = await dump(chrome, url(slug), 20000);
+    const html = rootHtml(page);
     if (html.length < 500) console.warn(`[prerender] /${slug}: пусто, оставляю заглушку`);
-    else save(slug, html);
+    else save(slug, html, page);
   }
   console.log(`[prerender] готово: ${done} из ${slugs.length}`);
 } finally {

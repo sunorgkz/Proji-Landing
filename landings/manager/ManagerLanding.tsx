@@ -168,9 +168,10 @@ export function roleLanding(role: RoleId): React.ComponentType {
   let C = cache.get(role);
   if (!C) {
     const title = (l: Lang) => `proji — ${ROLES[l][role].name}`;
+    const desc = (l: Lang) => ROLES[l][role].sub;
     const cta = (l: Lang) => UI[l].cta;
     const links = (l: Lang): [string, string][] => [['#signals', UI[l].nav[0]], ['#how', UI[l].nav[1]], ['#team', UI[l].nav[2]]];
-    C = () => <AiShell slug={`manager-${role}`} title={title} cta={cta} links={links}>{l => <Page role={role} lang={l} />}</AiShell>;
+    C = () => <AiShell slug={`manager-${role}`} title={title} desc={desc} cta={cta} links={links}>{l => <Page role={role} lang={l} />}</AiShell>;
     cache.set(role, C);
   }
   return C;

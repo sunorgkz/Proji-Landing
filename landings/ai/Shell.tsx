@@ -21,6 +21,7 @@ export const REGISTER_URL = 'https://proji.org/register';
 export const LOGIN_URL = 'https://proji.org/login';
 export const KB_URL = 'https://proji.org/knowledge-base';
 const PRIVACY_LABEL: Record<Lang, string> = { ru: 'Политика конфиденциальности', kk: 'Құпиялылық саясаты', en: 'Privacy policy', ar: 'سياسة الخصوصية' };
+const ALL_LABEL: Record<Lang, string> = { ru: 'Все услуги и функции', kk: 'Барлық қызметтер', en: 'All services', ar: 'كل الخدمات' };
 const KB_LABEL: Record<Lang, string> = { ru: 'База знаний', kk: 'Білім базасы', en: 'Knowledge base', ar: 'قاعدة المعرفة' };
 
 export const Cta: React.FC<{ slug: string; place: string; label: string; lang: Lang; variant?: string }> = ({ slug, place, label, lang, variant }) => (
@@ -83,6 +84,8 @@ export const AiShell: React.FC<{
       setMeta('name', 'description', desc(lang));
       setMeta('property', 'og:description', desc(lang));
     }
+    /* разметка, которую пре-рендер положил в готовый HTML: ниже ставим свою, на нужном языке */
+    document.head.querySelectorAll('script[data-prerendered]').forEach(n => n.remove());
     if (!ld) return;
     const script = document.createElement('script');
     script.type = 'application/ld+json';
@@ -119,7 +122,8 @@ export const AiShell: React.FC<{
           io.unobserve(e.target);
         }
       }),
-      { threshold: 0.15 },
+      /* высокий раздел (много карточек на телефоне) не покажет 15% себя на одном экране, поэтому считаем от края экрана */
+      { rootMargin: '0px 0px -15% 0px' },
     );
     root.querySelectorAll('.ai-in:not(.is-in)').forEach(n => io.observe(n));
     return () => io.disconnect();
@@ -152,6 +156,7 @@ export const AiShell: React.FC<{
       <footer className="ai-foot">
         <Logo />
         <span>{b.foot.address}</span>
+        <a href={lang === 'ru' ? '/services/' : `/services/?lang=${lang}`}>{ALL_LABEL[lang]}</a>
         <a href={KB_URL}>{KB_LABEL[lang]}</a>
         <a href={LOGIN_URL}>{b.foot.login}</a>
         <a href="/privacy">{PRIVACY_LABEL[lang]}</a>

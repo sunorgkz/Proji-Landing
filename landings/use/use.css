@@ -1,0 +1,15 @@
+/* Страницы «Proji для …» и страницы функций. Общие блоки — kit.css. */
+.ai-hero.is-split.us-hero h1 { font-size: clamp(2.25rem, 1.3rem + 2.7vw, 3.75rem); line-height: 1.06; }
+.ai-root #get .kt-list { margin-top: 28px; }
+.ai-root .us-change { margin-top: 32px; display: grid; gap: 12px; }
+.us-change li { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ai-root .us-change p { padding: 18px 20px; border-radius: var(--r-lg); }
+.us-change .us-head { color: var(--muted); font-size: 14px; font-weight: 600; }
+.us-change .us-head span { padding-inline: 20px; }
+.ai-root .us-steps { margin-top: 32px; grid-template-columns: repeat(3, 1fr); }
+.us-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; color: var(--ink); font-weight: 600; text-underline-offset: 4px; }
+@media (max-width: 760px) {
+  .us-change .us-head { display: none; }
+  .us-change li { grid-template-columns: 1fr; gap: 6px; }
+  .ai-root .us-steps { grid-template-columns: 1fr; }
+}
